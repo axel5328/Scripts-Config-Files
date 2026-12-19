@@ -27,7 +27,7 @@ services:
     container_name: nextcloud-redis
     restart: always
     volumes:
-      - ./redis-data:/data:/data
+      - ./redis-data:/data
     command: ["redis-server", "--appendonly", "yes", "--requirepass", "${REDIS_PASSWORD}"]
     networks:
       - nextcloud-net
@@ -42,7 +42,7 @@ services:
     container_name: nextcloud
     restart: always
     ports:
-      - "127.0.0.1:8080:80"
+      - "192.168.178.69:8080:80"
     devices:
       - /dev/dri:/dev/dri
 
@@ -61,7 +61,7 @@ services:
       OVERWRITEHOST: nc.node-forge.eu
       OVERWRITECLIURL: https://nc.node-forge.eu
       TRUSTED_PROXIES: 192.168.178.74
-      NEXTCLOUD_TRUSTED_DOMAINS: "localhost 192.168.178.69 nc.lan nc.node-forge.eu"
+      NEXTCLOUD_TRUSTED_DOMAINS: "localhost 192.168.178.69 nc.node-forge.eu"
 
       # Redis-Passwort an Nextcloud weitergeben
       REDIS_HOST: redis
