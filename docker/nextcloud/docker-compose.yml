@@ -32,10 +32,14 @@ services:
     networks:
       - nextcloud-net
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      test:
+        - CMD-SHELL
+        - 'REDISCLI_AUTH="$${REDIS_PASSWORD}" redis-cli ping | grep -q PONG'
       interval: 30s
       timeout: 5s
       retries: 3
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
   app:
     build:
       context: .
