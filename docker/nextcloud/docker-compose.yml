@@ -17,7 +17,7 @@ services:
     networks:
       - nextcloud-net
     healthcheck:
-      test: ["CMD-SHELL", "mariadb-admin ping -h localhost -u root -p$${MARIADB_ROOT_PASSWORD} --silent"]
+      test: ["CMD-SHELL", "mariadb-admin ping -h localhost -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
       interval: 30s
       timeout: 5s
       retries: 5
